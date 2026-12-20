@@ -2,9 +2,9 @@
 const BASE_URL = "http://localhost:3000";
 
 // تابع عمومی برای ارسال درخواست به سرور
-const request = async (endpoint) => {
+const request = async (endpoint, options) => {
   try {
-    const response = await fetch(`${BASE_URL}/${endpoint}`);
+    const response = await fetch(`${BASE_URL}/${endpoint}`, options);
 
     if (!response.ok) {
       throw new Error(`HTTP Error: ${response.status}`);
@@ -20,6 +20,15 @@ const request = async (endpoint) => {
 // دریافت اطلاعات شخصی
 export const getPersonalInfo = () => {
   return request("personalInfo");
+};
+
+// به‌روزرسانی اطلاعات شخصی (مثلاً ذخیره‌ی عکس پروفایل)
+export const updatePersonalInfo = (changes) => {
+  return request("personalInfo", {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(changes),
+  });
 };
 
 // دریافت سوابق تحصیلی

@@ -8,7 +8,7 @@ import heroImg from "../assets/hero.png";
 
 export default function Home() {
   const { data, loading, error } = useAsync(getPersonalInfo);
-  const { photo, uploadPhoto } = useHeroPhoto();
+  const { photo, uploadPhoto } = useHeroPhoto(data?.avatar);
   const fileInputRef = useRef(null);
   const [photoError, setPhotoError] = useState("");
 

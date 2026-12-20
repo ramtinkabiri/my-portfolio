@@ -1,17 +1,8 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { updatePersonalInfo } from "../services/api.js";
 
-const STORAGE_KEY = "heroPhoto";
 const MAX_FILE_SIZE = 10 * 1024 * 1024; // ۱۰ مگابایت
 const MAX_DIMENSION = 800;
-
-function loadPhoto() {
-  try {
-    return localStorage.getItem(STORAGE_KEY);
-  } catch {
-    // دسترسی به localStorage ممکن نیست
-    return null;
-  }
-}
 
 function readFile(file) {
   return new Promise((resolve, reject) => {
@@ -22,7 +13,7 @@ function readFile(file) {
   });
 }
 
-// تغییر اندازه و فشرده‌سازی عکس تا در localStorage جا شود
+// تغییر اندازه و فشرده‌سازی عکس پیش از ارسال به سرور
 function compressImage(dataUrl) {
   return new Promise((resolve, reject) => {
     const img = new Image();
@@ -43,17 +34,8 @@ function compressImage(dataUrl) {
   });
 }
 
-export default function useHeroPhoto() {
-  const [photo, setPhoto] = useState(loadPhoto);
-
-  useEffect(() => {
-    try {
-      if (photo) localStorage.setItem(STORAGE_KEY, photo);
-      else localStorage.removeItem(STORAGE_KEY);
-    } catch {
-      // ذخیره‌سازی در localStorage ممکن نیست
-    }
-  }, [photo]);
+export default function useHeroPhoto(initialPhoto) {
+  const [uploadedPhoto, setUploadedPhoto] = useState(null);
 
   const uploadPhoto = async (file) => {
     if (!file.type.startsWith("image/")) {
@@ -62,9 +44,15 @@ export default function useHeroPhoto() {
     if (file.size > MAX_FILE_SIZE) {
       throw new Error("حجم عکس نباید بیشتر از ۱۰ مگابایت باشد.");
     }
-    const dataUrl = await readFile(file);
-    setPhoto(await compressImage(dataUrl));
+    const dataUrl = await compressImage(await readFile(file));
+    let updated;
+    try {
+      updated = await updatePersonalInfo({ avatar: dataUrl });
+    } catch {
+      throw new Error("ذخیره‌ی عکس روی سرور ممکن نشد. لطفاً از اجرای json-server روی پورت ۳۰۰۰ اطمینان حاصل کنید.");
+    }
+    setUploadedPhoto(updated?.avatar || dataUrl);
   };
 
-  return { photo, uploadPhoto };
+  return { photo: uploadedPhoto ?? initialPhoto ?? null, uploadPhoto };
 }
