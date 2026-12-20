@@ -26,11 +26,13 @@
 .hero__role { color: var(--sand); font-size: 1.15rem; margin: .5rem 0 1.25rem; }
 .hero__lead { color: var(--muted); max-width: 34rem; }
 .hero__actions { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
+.hero__error { color: var(--sand); font-size: .85rem; margin-top: .75rem; }
 .hero__frame { padding: .75rem; border: 1px solid var(--sand); background: var(--navy); border-radius: var(--radius); }
 .hero__frame img { width: 100%; border-radius: 6px; }
 
 /* Buttons */
-.btn { padding: .65rem 1.75rem; border-radius: 6px; font-weight: 500; border: 1px solid var(--sand); transition: .2s; }
+.btn { padding: .65rem 1.75rem; border-radius: 6px; font: inherit; font-weight: 500; border: 1px solid var(--sand);
+  background: transparent; cursor: pointer; transition: .2s; }
 .btn--primary { background: var(--sand); color: var(--navy); }
 .btn--primary:hover { background: var(--ivory); }
 .btn--ghost { color: var(--sand); }
