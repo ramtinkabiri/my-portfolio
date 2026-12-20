@@ -1,0 +1,37 @@
+:root {
+  color-scheme: dark;
+  --green: #35451F;
+  --green-deep: #28351A;
+  --navy: #1C2E4A;
+  --navy-soft: #243A5C;
+  --sand: #D2B48C;
+  --ivory: #F5F0E6;
+  --muted: #B8BFA6;
+  --line: rgba(210, 180, 140, .28);
+  --radius: 10px;
+}
+
+/* تم روشن: با تنظیم data-theme="light" روی <html> فعال می‌شود */
+[data-theme="light"] {
+  color-scheme: light;
+  --green: #F6F1E7;
+  --green-deep: #E7DECB;
+  --navy: #FFFDF8;
+  --navy-soft: #EFE8D8;
+  --sand: #8C5A2B;
+  --ivory: #1C2E4A;
+  --muted: #5B6676;
+  --line: rgba(28, 46, 74, .16);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Vazirmatn", Tahoma, sans-serif;
+  background: linear-gradient(180deg, var(--green) 0%, var(--green-deep) 100%) fixed;
+  color: var(--ivory);
+  line-height: 1.9;
+  min-height: 100vh;
+}
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
